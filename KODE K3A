@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K3A - Komunitas Koding Dan Kecerdasan Artifisial</title>
+    <meta name="description" content="Platform pembelajaran digital dengan teknologi Kecerdasan Artifisial untuk pendidikan masa depan">
+    <meta name="author" content="Triyudi Irawan - Guru Kelas di SD Negeri 22 Muara Padang">
+    <meta name="version" content="1.0.0">
+    <meta name="keywords" content="koding, AI, kecerdasan artifisial, pendidikan, pembelajaran digital">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --primary-blue: #51c5f0;
+            --dark-blue: #2563eb;
+            --gradient-start: #51c5f0;
+            --gradient-end: #1e40af;
+            --dark-bg: #0f172a;
+            --dark-surface: #1e293b;
+            --dark-card: #334155;
+        }
+        
+        .dark-mode {
+            --gradient-start: #1e293b;
+            --gradient-end: #0f172a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .ai-font {
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(81, 197, 240, 0.5);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 20px rgba(81, 197, 240, 0.5); }
+            to { box-shadow: 0 0 40px rgba(81, 197, 240, 0.8); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .btn-3d {
+            transform: perspective(1000px) rotateX(0deg);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .btn-3d:hover {
+            transform: perspective(1000px) rotateX(-10deg) translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-3d {
+            transform: perspective(1000px) rotateY(0deg);
+            transition: all 0.3s ease;
+        }
+        
+        .card-3d:hover {
+            transform: perspective(1000px) rotateY(5deg) translateZ(20px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .cyber-border {
+            position: relative;
+            border: 2px solid transparent;
+            background: linear-gradient(45deg, #51c5f0, #1e40af) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: exclude;
+        }
+        
+        .hologram {
+            background: linear-gradient(45deg, rgba(81, 197, 240, 0.1), rgba(30, 64, 175, 0.1));
+            border: 1px solid rgba(81, 197, 240, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hologram::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: scan 3s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .character-bounce {
+            animation: characterBounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes characterBounce {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+        }
+        
+        .educational-icon {
+            animation: educationalFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes educationalFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-5px) rotate(2deg); }
+            66% { transform: translateY(5px) rotate(-2deg); }
+        }
+        
+        .chatbot-avatar {
+            animation: chatbotPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes chatbotPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(81, 197, 240, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(81, 197, 240, 0.6); }
+        }
+        
+        .floating-particle {
+            animation: floatingParticle 8s ease-in-out infinite;
+        }
+        
+        @keyframes floatingParticle {
+            0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+            25% { transform: translateY(-20px) translateX(10px) scale(1.1); }
+            50% { transform: translateY(-10px) translateX(-15px) scale(0.9); }
+            75% { transform: translateY(-30px) translateX(5px) scale(1.05); }
+        }
+        
+        .geometric-shape {
+            animation: geometricFloat 6s ease-in-out infinite;
+        }
+        
+        @keyframes geometricFloat {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+        }
+        
+        .sparkle {
+            animation: sparkleEffect 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes sparkleEffect {
+            0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+        
+        .notification-enter {
+            animation: notificationSlideIn 0.5s ease-out;
+        }
+        
+        .notification-exit {
+            animation: notificationSlideOut 0.3s ease-in;
+        }
+        
+        @keyframes notificationSlideIn {
+            from { 
+                opacity: 0; 
+                transform: translateX(-50%) translateY(-20px) scale(0.9); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(-50%) translateY(0) scale(1); 
+            }
+        }
+        
+        @keyframes notificationSlideOut {
+            from { 
+                opacity: 1; 
+                transform: translateX(-50%) translateY(0) scale(1); 
+            }
+            to { 
+                opacity: 0; 
+                transform: translateX(-50%) translateY(-20px) scale(0.9); 
+            }
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* AI Assistant Popup Styles */
+        .ai-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            max-width: 400px;
+            width: 90%;
+            animation: popupSlideIn 0.3s ease-out;
+        }
+
+        @keyframes popupSlideIn {
+            from { 
+                opacity: 0; 
+                transform: translate(-50%, -50%) scale(0.8); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translate(-50%, -50%) scale(1); 
+            }
+        }
+
+        .ai-popup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+    <!-- AI-Themed Background -->
+    <div class="fixed inset-0 z-0">
+        <!-- Animated Circuit Pattern -->
+        <svg class="w-full h-full opacity-10" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="circuit" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+                    <path d="M10,10 L90,10 L90,90 L10,90 Z" fill="none" stroke="#51c5f0" stroke-width="1"/>
+                    <circle cx="10" cy="10" r="3" fill="#51c5f0"/>
+                    <circle cx="90" cy="10" r="3" fill="#51c5f0"/>
+                    <circle cx="90" cy="90" r="3" fill="#51c5f0"/>
+                    <circle cx="10" cy="90" r="3" fill="#51c5f0"/>
+                    <path d="M50,10 L50,50 L90,50" fill="none" stroke="#51c5f0" stroke-width="1"/>
+                </pattern>
+                <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
+                    <stop offset="25%" style="stop-color:#1e293b;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#334155;stop-opacity:1" />
+                    <stop offset="75%" style="stop-color:#1e40af;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#51c5f0;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#bgGradient)"/>
+            <rect width="100%" height="100%" fill="url(#circuit)"/>
+        </svg>
+        
+        <!-- Floating AI Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="floating absolute top-20 left-10 text-6xl text-cyan-400 opacity-20">🤖</div>
+            <div class="floating absolute top-40 right-20 text-4xl text-blue-400 opacity-20" style="animation-delay: -2s;">💻</div>
+            <div class="floating absolute bottom-40 left-20 text-5xl text-cyan-300 opacity-20" style="animation-delay: -4s;">🧠</div>
+            <div class="floating absolute bottom-20 right-40 text-3xl text-blue-300 opacity-20" style="animation-delay: -1s;">⚡</div>
+            <div class="floating absolute top-60 left-1/2 text-4xl text-cyan-500 opacity-20" style="animation-delay: -3s;">🔬</div>
+        </div>
+        
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900/80 via-blue-900/60 to-cyan-900/80"></div>
+    </div>
+
+    <!-- Real-time Clock -->
+    <div class="fixed top-4 right-4 z-50 glass-effect rounded-lg p-3 text-white ai-font text-sm">
+        <div id="realTime" class="text-center"></div>
+    </div>
+
+    <!-- Language Control -->
+    <div class="fixed top-4 left-4 z-50">
+        <button onclick="toggleLanguage()" class="glass-effect rounded-full p-3 text-white hover:neon-glow transition-all duration-300 btn-3d">
+            <span id="langFlag">🇮🇩</span>
+            <span id="langText" class="ml-2 ai-font">ID</span>
+        </button>
+    </div>
+
+    <!-- Dark Mode Control -->
+    <div class="fixed top-20 left-4 z-50">
+        <button onclick="toggleDarkMode()" class="glass-effect rounded-full p-3 text-white hover:neon-glow transition-all duration-300 btn-3d">
+            <i id="darkModeIcon" class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Developer Info -->
+    <div class="fixed bottom-4 right-4 z-50">
+        <button onclick="showDeveloperInfo()" class="glass-effect rounded-full p-3 text-white hover:neon-glow transition-all duration-300 btn-3d" title="Info Pengembang">
+            <i class="fas fa-info-circle mr-2"></i>
+            <span class="text-sm">Info Pengembang</span>
+        </button>
+    </div>
+
+    <!-- AI Assistant Popup -->
+    <div id="aiAssistantPopup" class="hidden">
+        <div class="ai-popup-overlay" onclick="closeAIPopup()"></div>
+        <div class="ai-popup glass-effect rounded-2xl p-6">
+            <div class="text-center mb-6">
+                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center text-4xl chatbot-avatar">
+                    👩‍🏫
+                </div>
+                <h3 class="ai-font text-xl font-bold text-white mb-2">Pilih AI Assistant</h3>
+                <p class="text-cyan-200 text-sm">Pilih cara berinteraksi dengan AI</p>
+            </div>
+            
+            <div class="space-y-3">
+                <button onclick="openAIInSameTab()" 
+                        class="w-full btn-3d bg-gradient-to-r from-blue-500 to-cyan-600 py-3 px-4 rounded-lg text-white font-bold hover:neon-glow transition-all">
+                    <div class="flex items-center justify-center gap-3">
+                        <i class="fas fa-comments text-xl"></i>
+                        <span>Chat di Halaman Ini</span>
+                    </div>
+                </button>
+                
+                <button onclick="openAIInNewTab()" 
+                        class="w-full btn-3d bg-gradient-to-r from-purple-500 to-pink-600 py-3 px-4 rounded-lg text-white font-bold hover:neon-glow transition-all">
+                    <div class="flex items-center justify-center gap-3">
+                        <i class="fas fa-external-link-alt text-xl"></i>
+                        <span>Buka di Tab Baru</span>
+                    </div>
+                </button>
+                
+                <button onclick="closeAIPopup()" 
+                        class="w-full btn-3d glass-effect py-2 px-4 rounded-lg text-cyan-300 hover:text-white transition-all">
+                    <span>Batal</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 min-h-screen">
+        
+        <!-- Landing Page -->
+        <div id="landingPage" class="min-h-screen flex flex-col items-center justify-center p-6">
+            <div class="text-center mb-12 fade-in">
+                <div class="floating mb-8">
+                    <img src="https://github.com/triyudi171-svg/FOTO-WEB/blob/main/LOGO%20K3A.png?raw=true" 
+                         alt="Logo K3A" 
+                         class="w-48 h-48 mx-auto neon-glow rounded-full cursor-pointer hover:scale-105 transition-transform duration-300"
+                         onclick="showLandingPage()">
+                </div>
+                <h1 class="ai-font text-5xl md:text-7xl font-bold text-white mb-4 pulse-glow">
+                    <span data-id="title">K3A</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-cyan-200 mb-4" data-id="subtitle">
+                    Komunitas Koding Dan Kecerdasan Artifisial
+                </p>
+                <p class="text-2xl md:text-3xl font-bold text-yellow-300 mb-6 character-bounce" data-id="slogan">
+                    "Belajar Cerdas, Seru, Dan Interaktif Bersama KA!"
+                </p>
+                <p class="text-lg text-blue-200 max-w-2xl mx-auto mb-8" data-id="description">
+                    Platform pembelajaran masa depan dengan teknologi KA (Kecerdasan Artifisial) untuk pendidikan digital yang inovatif
+                </p>
+                
+                <!-- Educational Characters -->
+                <div class="flex justify-center gap-8 mb-8">
+                    <div class="character-bounce text-6xl" style="animation-delay: 0s;">🤖</div>
+                    <div class="character-bounce text-6xl" style="animation-delay: 0.5s;">👨‍💻</div>
+                    <div class="character-bounce text-6xl" style="animation-delay: 1s;">👩‍🎓</div>
+                    <div class="character-bounce text-6xl" style="animation-delay: 1.5s;">🧠</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-6">
+                <button onclick="showWelcomePage()" 
+                        class="btn-3d bg-gradient-to-r from-green-500 to-cyan-600 px-12 py-6 rounded-2xl text-white font-bold text-2xl hover:neon-glow transition-all duration-300 ai-font pulse-glow">
+                    <span data-id="startBtn">🚀 MULAI</span>
+                </button>
+                <button onclick="showLoginPage()" 
+                        class="btn-3d glass-effect px-8 py-4 rounded-xl text-white font-bold text-lg hover:neon-glow transition-all duration-300 ai-font">
+                    <span data-id="loginBtn">🔐 Masuk / Daftar</span>
+                </button>
+                <button onclick="showAboutK3A()" 
+                        class="btn-3d bg-gradient-to-r from-purple-500 to-blue-600 px-8 py-4 rounded-xl text-white font-bold text-lg hover:neon-glow transition-all duration-300 ai-font">
+                    <span data-id="aboutBtn">ℹ️ Tentang K3A</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Welcome Page -->
+        <div id="welcomePage" class="hidden min-h-screen relative overflow-hidden">
+            <!-- Animated Background -->
+            <div class="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-cyan-900">
+                <!-- Floating Particles -->
+                <div class="absolute inset-0">
+                    <div class="floating-particle absolute top-20 left-10 w-4 h-4 bg-cyan-400 rounded-full opacity-60"></div>
+                    <div class="floating-particle absolute top-40 right-20 w-6 h-6 bg-purple-400 rounded-full opacity-40" style="animation-delay: -1s;"></div>
+                    <div class="floating-particle absolute bottom-40 left-20 w-3 h-3 bg-blue-400 rounded-full opacity-80" style="animation-delay: -2s;"></div>
+                    <div class="floating-particle absolute bottom-20 right-40 w-5 h-5 bg-cyan-300 rounded-full opacity-50" style="animation-delay: -3s;"></div>
+                    <div class="floating-particle absolute top-60 left-1/2 w-4 h-4 bg-purple-300 rounded-full opacity-70" style="animation-delay: -4s;"></div>
+                </div>
+                
+                <!-- Geometric Shapes -->
+                <div class="absolute inset-0 overflow-hidden">
+                    <div class="geometric-shape absolute top-32 left-16 w-20 h-20 border-2 border-cyan-400 rotate-45 opacity-30"></div>
+                    <div class="geometric-shape absolute bottom-32 right-16 w-16 h-16 border-2 border-purple-400 rounded-full opacity-40"></div>
+                    <div class="geometric-shape absolute top-1/2 left-8 w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-500 opacity-20 rotate-12"></div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="relative z-10 min-h-screen flex flex-col items-center justify-center p-6">
+                <!-- Welcome Header -->
+                <div class="text-center mb-16 fade-in">
+                    <div class="mb-8 relative">
+                        <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 p-1 neon-glow">
+                            <div class="w-full h-full rounded-full bg-gradient-to-r from-slate-900 to-slate-800 flex items-center justify-center">
+                                <span class="text-5xl">🎓</span>
+                            </div>
+                        </div>
+                        <!-- Orbiting Icons -->
+                        <div class="absolute inset-0 animate-spin" style="animation-duration: 20s;">
+                            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 text-2xl">🤖</div>
+                            <div class="absolute top-1/2 -right-4 transform -translate-y-1/2 text-2xl">💻</div>
+                            <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 text-2xl">🧠</div>
+                            <div class="absolute top-1/2 -left-4 transform -translate-y-1/2 text-2xl">⚡</div>
+                        </div>
+                    </div>
+                    
+                    <h1 class="ai-font text-4xl md:text-6xl font-bold text-white mb-6 bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+                        Selamat Datang di K3A!
+                    </h1>
+                    
+                    <p class="text-xl md:text-2xl text-cyan-200 mb-8 max-w-3xl mx-auto leading-relaxed">
+                        Mulai perjalanan luar biasa Anda dalam dunia <span class="text-yellow-300 font-bold">Koding</span> dan 
+                        <span class="text-pink-300 font-bold">Kecerdasan Artifisial</span>
+                    </p>
+                    
+                    <!-- Feature Highlights -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 max-w-4xl mx-auto">
+                        <div class="glass-effect rounded-2xl p-6 card-3d hologram">
+                            <div class="text-4xl mb-4">🎯</div>
+                            <h3 class="ai-font text-lg font-bold text-white mb-2">Pembelajaran Interaktif</h3>
+                            <p class="text-cyan-200 text-sm">Belajar dengan metode yang menyenangkan dan mudah dipahami</p>
+                        </div>
+                        <div class="glass-effect rounded-2xl p-6 card-3d hologram">
+                            <div class="text-4xl mb-4">🚀</div>
+                            <h3 class="ai-font text-lg font-bold text-white mb-2">Teknologi Terdepan</h3>
+                            <p class="text-cyan-200 text-sm">Menggunakan AI dan teknologi terbaru untuk pendidikan</p>
+                        </div>
+                        <div class="glass-effect rounded-2xl p-6 card-3d hologram">
+                            <div class="text-4xl mb-4">👥</div>
+                            <h3 class="ai-font text-lg font-bold text-white mb-2">Komunitas Solid</h3>
+                            <p class="text-cyan-200 text-sm">Bergabung dengan ribuan pelajar dan guru se-Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-6 mb-8">
+                    <button onclick="showUserChatPage()" 
+                            class="group relative btn-3d bg-gradient-to-r from-green-400 via-cyan-500 to-blue-600 px-16 py-8 rounded-3xl text-white font-bold text-2xl hover:neon-glow transition-all duration-500 ai-font overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-green-300 via-cyan-400 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <div class="relative flex items-center gap-4">
+                            <span class="text-3xl group-hover:scale-110 transition-transform duration-300">💬</span>
+                            <span>CHAT PENGGUNA</span>
+                            <span class="text-3xl group-hover:scale-110 transition-transform duration-300">👥</span>
+                        </div>
+                        <!-- Sparkle Effect -->
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <div class="sparkle absolute top-2 left-4 text-yellow-300">✨</div>
+                            <div class="sparkle absolute bottom-2 right-4 text-yellow-300" style="animation-delay: 0.5s;">✨</div>
+                            <div class="sparkle absolute top-1/2 left-8 text-yellow-300" style="animation-delay: 1s;">✨</div>
+                        </div>
+                    </button>
+                    
+                    <button onclick="showLoginPage()" 
+                            class="btn-3d glass-effect px-12 py-6 rounded-2xl text-white font-bold text-xl hover:neon-glow transition-all duration-300 ai-font border-2 border-cyan-400">
+                        <span class="flex items-center gap-3">
+                            <span class="text-2xl">🔐</span>
+                            <span>Login / Daftar</span>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="glass-effect rounded-2xl p-6 max-w-2xl mx-auto">
+                    <div class="grid grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="text-3xl font-bold text-cyan-400 ai-font">1,247</div>
+                            <div class="text-sm text-cyan-200">Siswa Aktif</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-purple-400 ai-font">89</div>
+                            <div class="text-sm text-purple-200">Guru Bergabung</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-green-400 ai-font">156</div>
+                            <div class="text-sm text-green-200">Modul Tersedia</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Back Button -->
+                <button onclick="showLandingPage()" 
+                        class="mt-8 btn-3d glass-effect px-6 py-3 rounded-xl text-cyan-300 hover:text-white transition-all duration-300">
+                    <span class="flex items-center gap-2">
+                        <span>←</span>
+                        <span>Kembali</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Login/Register Page -->
+        <div id="loginPage" class="hidden min-h-screen flex items-center justify-center p-6">
+            <div class="glass-effect rounded-2xl p-8 w-full max-w-md card-3d">
+                <div class="text-center mb-8">
+                    <img src="https://github.com/triyudi171-svg/FOTO-WEB/blob/main/LOGO%20K3A.png?raw=true" 
+                         alt="Logo K3A" 
+                         class="w-20 h-20 mx-auto mb-4 rounded-full neon-glow cursor-pointer hover:scale-110 transition-transform duration-300"
+                         onclick="showLandingPage()">
+                    <h2 class="ai-font text-2xl font-bold text-white mb-2" data-id="loginTitle">Masuk ke K3A</h2>
+                </div>
+
+                <div class="mb-6">
+                    <div class="flex rounded-lg overflow-hidden mb-4">
+                        <button id="loginTab" onclick="showLogin()" 
+                                class="flex-1 py-3 px-4 bg-cyan-600 text-white font-semibold ai-font">
+                            <span data-id="loginTabText">Masuk</span>
+                        </button>
+                        <button id="registerTab" onclick="showRegister()" 
+                                class="flex-1 py-3 px-4 bg-gray-600 text-white font-semibold ai-font">
+                            <span data-id="registerTabText">Daftar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <input type="text" id="loginName" placeholder="Nama Pengguna" required
+                               class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                    </div>
+                    <div>
+                        <input type="password" id="loginPassword" placeholder="Kata Sandi" required
+                               class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                    </div>
+                    
+                    <!-- Academic Year Selection -->
+                    <div>
+                        <label class="block text-cyan-300 mb-2 text-sm font-semibold">📅 Tahun Ajaran:</label>
+                        <select id="academicYear" required
+                                class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                            <option value="" class="bg-slate-800">Pilih Tahun Ajaran</option>
+                            <option value="2023/2024" class="bg-slate-800">2023/2024</option>
+                            <option value="2024/2025" class="bg-slate-800">2024/2025</option>
+                            <option value="2025/2026" class="bg-slate-800" selected>2025/2026</option>
+                            <option value="2026/2027" class="bg-slate-800">2026/2027</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Semester Selection -->
+                    <div>
+                        <label class="block text-cyan-300 mb-3 text-sm font-semibold">📚 Semester:</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" id="semester1" onclick="selectSemester(1)" 
+                                    class="p-3 rounded-lg border-2 border-cyan-300 text-cyan-300 hover:bg-cyan-600 hover:text-white transition-all duration-300 font-semibold">
+                                <div class="text-lg mb-1">📚</div>
+                                <div>Semester 1</div>
+                            </button>
+                            <button type="button" id="semester2" onclick="selectSemester(2)" 
+                                    class="p-3 rounded-lg border-2 border-cyan-300 text-cyan-300 hover:bg-cyan-600 hover:text-white transition-all duration-300 font-semibold">
+                                <div class="text-lg mb-1">📖</div>
+                                <div>Semester 2</div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" 
+                            class="w-full btn-3d bg-gradient-to-r from-cyan-500 to-blue-600 py-3 rounded-lg text-white font-bold ai-font hover:neon-glow">
+                        <span data-id="loginSubmit">🔐 Masuk</span>
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="space-y-4 hidden">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <button type="button" id="teacherRole" onclick="selectRole('teacher')" 
+                                class="p-3 rounded-lg border-2 border-cyan-300 text-cyan-300 hover:bg-cyan-600 hover:text-white transition-all">
+                            <span data-id="teacherRole">👨‍🏫 Guru</span>
+                        </button>
+                        <button type="button" id="studentRole" onclick="selectRole('student')" 
+                                class="p-3 rounded-lg border-2 border-cyan-300 text-cyan-300 hover:bg-cyan-600 hover:text-white transition-all">
+                            <span data-id="studentRole">👨‍🎓 Siswa</span>
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <button type="button" id="maleGender" onclick="selectGender('male')" 
+                                class="p-3 rounded-lg border-2 border-cyan-300 text-cyan-300 hover:bg-cyan-600 hover:text-white transition-all">
+                            <span data-id="maleGender">👨 Laki-laki</span>
+                        </button>
+                        <button type="button" id="femaleGender" onclick="selectGender('female')" 
+                                class="p-3 rounded-lg border-2 border-cyan-300 text-cyan-300 hover:bg-cyan-600 hover:text-white transition-all">
+                            <span data-id="femaleGender">👩 Perempuan</span>
+                        </button>
+                    </div>
+
+                    <input type="text" id="regName" placeholder="Nama Lengkap" required
+                           class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                    
+                    <input type="text" id="regSchool" placeholder="Asal Sekolah" required
+                           class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                    
+                    <div id="studentFields" class="hidden">
+                        <input type="text" id="regClass" placeholder="Kelas"
+                               class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                    </div>
+                    
+                    <div id="teacherFields" class="hidden space-y-4">
+                        <input type="text" id="regNIP" placeholder="NIP (Opsional)"
+                               class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                        <input type="text" id="regSubject" placeholder="Mata Pelajaran"
+                               class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                        <input type="email" id="regEmail" placeholder="Email belajar.id"
+                               class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                    </div>
+                    
+                    <input type="tel" id="regPhone" placeholder="Nomor HP" required
+                           class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                    
+                    <input type="password" id="regPassword" placeholder="Kata Sandi" required
+                           class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                    
+                    <button type="submit" 
+                            class="w-full btn-3d bg-gradient-to-r from-green-500 to-cyan-600 py-3 rounded-lg text-white font-bold ai-font hover:neon-glow">
+                        <span data-id="registerSubmit">📝 Daftar</span>
+                    </button>
+                </form>
+
+                <button onclick="showLandingPage()" 
+                        class="w-full mt-4 btn-3d glass-effect py-2 rounded-lg text-cyan-300 hover:text-white transition-all">
+                    <span data-id="backBtn">← Kembali</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- User Chat Page -->
+        <div id="userChatPage" class="hidden min-h-screen p-6">
+            <!-- Header -->
+            <div class="glass-effect rounded-2xl p-6 mb-8">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <img src="https://github.com/triyudi171-svg/FOTO-WEB/blob/main/LOGO%20K3A.png?raw=true" 
+                             alt="Logo K3A" 
+                             class="w-12 h-12 rounded-full neon-glow cursor-pointer hover:scale-110 transition-transform duration-300"
+                             onclick="showLandingPage()">
+                        <h1 class="ai-font text-3xl font-bold text-white cursor-pointer hover:text-cyan-400 transition-colors duration-300"
+                            onclick="showLandingPage()">💬 Chat Komunitas K3A</h1>
+                    </div>
+                    <button onclick="showLandingPage()" 
+                            class="btn-3d glass-effect px-6 py-3 rounded-xl text-cyan-300 hover:text-white transition-all duration-300">
+                        <span class="flex items-center gap-2">
+                            <span>←</span>
+                            <span>Kembali</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Chat Interface -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <!-- Users List -->
+                <div class="lg:col-span-1">
+                    <!-- Search Users -->
+                    <div class="glass-effect rounded-xl p-4 mb-4">
+                        <h3 class="ai-font text-lg font-bold text-white mb-4">🔍 Cari Pengguna</h3>
+                        <div class="flex gap-2">
+                            <input type="text" id="userSearchInput" placeholder="Nama atau nomor HP..." 
+                                   class="flex-1 p-2 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400 text-sm">
+                            <button onclick="searchChatUsers()" 
+                                    class="btn-3d bg-gradient-to-r from-cyan-500 to-blue-600 px-3 py-2 rounded-lg text-white hover:neon-glow">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Online Users -->
+                    <div class="glass-effect rounded-xl p-4 mb-4">
+                        <h3 class="ai-font text-lg font-bold text-white mb-4">👥 Pengguna Online</h3>
+                        <div id="onlineUsersList" class="space-y-2 max-h-64 overflow-y-auto">
+                            <div class="flex items-center space-x-3 p-2 bg-white/10 rounded-lg cursor-pointer hover:bg-white/20 transition-all" onclick="selectChatUser('ahmad', 'Ahmad Rizki', 'Guru', 'male')">
+                                <div class="relative">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-cyan-600 flex items-center justify-center text-white text-lg">
+                                        👨‍🏫
+                                    </div>
+                                    <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-white font-semibold text-sm">Ahmad Rizki</div>
+                                    <div class="text-cyan-300 text-xs">Guru • Online</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-2 bg-white/10 rounded-lg cursor-pointer hover:bg-white/20 transition-all" onclick="selectChatUser('siti', 'Siti Nurhaliza', 'Siswa', 'female')">
+                                <div class="relative">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center text-white text-lg">
+                                        👩‍🎓
+                                    </div>
+                                    <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-yellow-500 rounded-full border-2 border-white"></div>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-white font-semibold text-sm">Siti Nurhaliza</div>
+                                    <div class="text-yellow-300 text-xs">Siswa • Away</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-2 bg-white/10 rounded-lg cursor-pointer hover:bg-white/20 transition-all" onclick="selectChatUser('budi', 'Budi Santoso', 'Siswa', 'male')">
+                                <div class="relative">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-green-500 to-teal-600 flex items-center justify-center text-white text-lg">
+                                        👨‍🎓
+                                    </div>
+                                    <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-gray-500 rounded-full border-2 border-white"></div>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-white font-semibold text-sm">Budi Santoso</div>
+                                    <div class="text-gray-300 text-xs">Siswa • Offline</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-2 bg-white/10 rounded-lg cursor-pointer hover:bg-white/20 transition-all" onclick="selectChatUser('maya', 'Maya Sari', 'Guru', 'female')">
+                                <div class="relative">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center text-white text-lg">
+                                        👩‍🏫
+                                    </div>
+                                    <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-white font-semibold text-sm">Maya Sari</div>
+                                    <div class="text-cyan-300 text-xs">Guru • Online</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-2 bg-white/10 rounded-lg cursor-pointer hover:bg-white/20 transition-all" onclick="selectChatUser('andi', 'Andi Pratama', 'Siswa', 'male')">
+                                <div class="relative">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-orange-500 to-red-600 flex items-center justify-center text-white text-lg">
+                                        👨‍🎓
+                                    </div>
+                                    <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-white font-semibold text-sm">Andi Pratama</div>
+                                    <div class="text-cyan-300 text-xs">Siswa • Online</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Chats -->
+                    <div class="glass-effect rounded-xl p-4">
+                        <h3 class="ai-font text-lg font-bold text-white mb-4">💬 Chat Terbaru</h3>
+                        <div id="recentChatsList" class="space-y-2 max-h-48 overflow-y-auto">
+                            <div class="flex items-center space-x-3 p-2 bg-cyan-600/20 rounded-lg cursor-pointer hover:bg-cyan-600/30 transition-all" onclick="selectChatUser('ahmad', 'Ahmad Rizki', 'Guru', 'male')">
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-cyan-600 flex items-center justify-center text-white text-sm">
+                                    👨‍🏫
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-white font-semibold text-xs">Ahmad Rizki</div>
+                                    <div class="text-cyan-200 text-xs truncate">Halo, bagaimana kabar...</div>
+                                </div>
+                                <div class="text-cyan-300 text-xs">10:30</div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-2 bg-white/10 rounded-lg cursor-pointer hover:bg-white/20 transition-all" onclick="selectChatUser('maya', 'Maya Sari', 'Guru', 'female')">
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center text-white text-sm">
+                                    👩‍🏫
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-white font-semibold text-xs">Maya Sari</div>
+                                    <div class="text-gray-300 text-xs truncate">Terima kasih untuk...</div>
+                                </div>
+                                <div class="text-gray-400 text-xs">09:15</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Area -->
+                <div class="lg:col-span-3">
+                    <div class="glass-effect rounded-xl p-6 h-96 flex flex-col">
+                        <!-- Chat Header -->
+                        <div id="chatHeader" class="flex items-center justify-between pb-4 border-b border-cyan-300/30 mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div id="selectedUserAvatar" class="w-12 h-12 rounded-full bg-gradient-to-r from-gray-500 to-gray-600 flex items-center justify-center text-white text-xl">
+                                    👤
+                                </div>
+                                <div>
+                                    <div id="selectedUserName" class="text-white font-bold">Pilih pengguna untuk memulai chat</div>
+                                    <div id="selectedUserStatus" class="text-cyan-300 text-sm">Klik nama pengguna di sebelah kiri</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="btn-3d glass-effect p-2 rounded-lg text-cyan-300 hover:text-white">
+                                    <i class="fas fa-phone"></i>
+                                </button>
+                                <button class="btn-3d glass-effect p-2 rounded-lg text-cyan-300 hover:text-white">
+                                    <i class="fas fa-video"></i>
+                                </button>
+                                <button class="btn-3d glass-effect p-2 rounded-lg text-cyan-300 hover:text-white">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Messages Area -->
+                        <div id="chatMessagesArea" class="flex-1 overflow-y-auto space-y-4 mb-4">
+                            <div class="text-center text-cyan-300 text-sm py-8">
+                                <div class="text-4xl mb-4">💬</div>
+                                <p>Selamat datang di Chat Komunitas K3A!</p>
+                                <p>Pilih pengguna dari daftar untuk memulai percakapan</p>
+                            </div>
+                        </div>
+
+                        <!-- Message Input -->
+                        <div class="flex space-x-2">
+                            <button class="btn-3d glass-effect p-3 rounded-lg text-cyan-300 hover:text-white">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <input type="text" id="messageInput" placeholder="Ketik pesan..." disabled
+                                   class="flex-1 p-3 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400 disabled:opacity-50"
+                                   onkeypress="if(event.key==='Enter') sendUserMessage()">
+                            <button onclick="sendUserMessage()" disabled
+                                    class="btn-3d bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3 rounded-lg text-white font-bold hover:neon-glow disabled:opacity-50" id="sendMessageBtn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Page -->
+        <div id="homePage" class="hidden min-h-screen p-6">
+            <!-- Navigation -->
+            <nav class="glass-effect rounded-2xl p-4 mb-8">
+                <div class="flex flex-wrap items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <img src="https://github.com/triyudi171-svg/FOTO-WEB/blob/main/LOGO%20K3A.png?raw=true" 
+                             alt="Logo K3A" 
+                             class="w-12 h-12 rounded-full neon-glow cursor-pointer hover:scale-110 transition-transform duration-300"
+                             onclick="showLandingPage()">
+                        <div>
+                            <h1 class="ai-font text-2xl font-bold text-white cursor-pointer hover:text-cyan-400 transition-colors duration-300"
+                                onclick="showLandingPage()">K3A Platform</h1>
+                            <div id="userInfo" class="text-sm text-cyan-300 hidden">
+                                Selamat datang, <span id="currentUserName">Pengguna</span>
+                                <span id="adminBadge" class="hidden ml-2 px-2 py-1 bg-gradient-to-r from-yellow-500 to-orange-600 text-white text-xs rounded-full font-bold">👑 ADMIN</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-4 md:mt-0">
+                        <button onclick="showSection('beranda')" 
+                                class="btn-3d glass-effect px-4 py-2 rounded-lg text-white hover:neon-glow transition-all ai-font nav-btn" data-section="beranda">
+                            <span data-id="homeNav">🏠 Beranda</span>
+                        </button>
+                        <button onclick="showSection('modul')" 
+                                class="btn-3d glass-effect px-4 py-2 rounded-lg text-white hover:neon-glow transition-all ai-font nav-btn" data-section="modul">
+                            <span data-id="moduleNav">📚 Modul Ajar</span>
+                        </button>
+                        <button onclick="showSection('files')" 
+                                class="btn-3d glass-effect px-4 py-2 rounded-lg text-white hover:neon-glow transition-all ai-font nav-btn" data-section="files">
+                            <span data-id="filesNav">📁 File</span>
+                        </button>
+                        <button onclick="showSection('chat')" 
+                                class="btn-3d glass-effect px-4 py-2 rounded-lg text-white hover:neon-glow transition-all ai-font nav-btn" data-section="chat">
+                            <span data-id="chatNav">💬 Chat</span>
+                        </button>
+                        <button onclick="showAIAssistantPopup()" 
+                                class="btn-3d bg-gradient-to-r from-pink-500 to-purple-600 px-4 py-2 rounded-lg text-white hover:neon-glow transition-all ai-font nav-btn">
+                            <span data-id="chatbotNav">🤖 AI Assistant</span>
+                        </button>
+                        <button onclick="showSection('profile')" 
+                                class="btn-3d glass-effect px-4 py-2 rounded-lg text-white hover:neon-glow transition-all ai-font nav-btn" data-section="profile">
+                            <span data-id="profileNav">👤 Profil</span>
+                        </button>
+                        <button id="logoutBtn" onclick="logout()" 
+                                class="btn-3d bg-gradient-to-r from-red-500 to-pink-600 px-4 py-2 rounded-lg text-white hover:neon-glow transition-all ai-font hidden">
+                            🚪 Logout
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Beranda Section -->
+            <div id="berandaSection" class="section">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <div class="glass-effect rounded-2xl p-6 card-3d hologram">
+                        <div class="text-center">
+                            <div class="text-4xl mb-4">🎓</div>
+                            <h3 class="ai-font text-xl font-bold text-white mb-2" data-id="totalStudents">Total Siswa</h3>
+                            <p class="text-3xl font-bold text-cyan-400">1,247</p>
+                        </div>
+                    </div>
+                    <div class="glass-effect rounded-2xl p-6 card-3d hologram">
+                        <div class="text-center">
+                            <div class="text-4xl mb-4">👨‍🏫</div>
+                            <h3 class="ai-font text-xl font-bold text-white mb-2" data-id="totalTeachers">Total Guru</h3>
+                            <p class="text-3xl font-bold text-cyan-400">89</p>
+                        </div>
+                    </div>
+                    <div class="glass-effect rounded-2xl p-6 card-3d hologram">
+                        <div class="text-center">
+                            <div class="text-4xl mb-4">📖</div>
+                            <h3 class="ai-font text-xl font-bold text-white mb-2" data-id="totalModules">Total Modul</h3>
+                            <p class="text-3xl font-bold text-cyan-400">156</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-2xl p-8">
+                    <h2 class="ai-font text-3xl font-bold text-white mb-6 text-center" data-id="welcomeTitle">
+                        Selamat Datang di Platform K3A
+                    </h2>
+                    <p class="text-lg text-cyan-200 text-center max-w-4xl mx-auto" data-id="welcomeDesc">
+                        Platform pembelajaran digital dengan teknologi Kecerdasan Artifisial (KA) yang dirancang khusus untuk mendukung pendidikan masa depan. Bergabunglah dengan komunitas koding dan KA terdepan di Indonesia.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Modul Section -->
+            <div id="modulSection" class="section hidden">
+                <div class="glass-effect rounded-2xl p-8 mb-8">
+                    <h2 class="ai-font text-3xl font-bold text-white mb-6 text-center" data-id="moduleTitle">
+                        Pilih Jenjang Pendidikan
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <button onclick="showGrade('sd')" 
+                                class="btn-3d glass-effect p-8 rounded-2xl text-center hover:neon-glow transition-all card-3d">
+                            <div class="text-6xl mb-4">🏫</div>
+                            <h3 class="ai-font text-2xl font-bold text-white mb-2">SD</h3>
+                            <p class="text-cyan-200" data-id="sdDesc">Sekolah Dasar</p>
+                            <p class="text-sm text-cyan-300 mt-2" data-id="sdGrades">Kelas 1-6</p>
+                        </button>
+                        <button onclick="showGrade('smp')" 
+                                class="btn-3d glass-effect p-8 rounded-2xl text-center hover:neon-glow transition-all card-3d">
+                            <div class="text-6xl mb-4">🎒</div>
+                            <h3 class="ai-font text-2xl font-bold text-white mb-2">SMP</h3>
+                            <p class="text-cyan-200" data-id="smpDesc">Sekolah Menengah Pertama</p>
+                            <p class="text-sm text-cyan-300 mt-2" data-id="smpGrades">Kelas 7-9</p>
+                        </button>
+                        <button onclick="showGrade('sma')" 
+                                class="btn-3d glass-effect p-8 rounded-2xl text-center hover:neon-glow transition-all card-3d">
+                            <div class="text-6xl mb-4">🎓</div>
+                            <h3 class="ai-font text-2xl font-bold text-white mb-2">SMA</h3>
+                            <p class="text-cyan-200" data-id="smaDesc">Sekolah Menengah Atas</p>
+                            <p class="text-sm text-cyan-300 mt-2" data-id="smaGrades">Kelas 10-12</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grade Selection -->
+                <div id="gradeSelection" class="hidden">
+                    <div class="glass-effect rounded-2xl p-8 mb-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="ai-font text-2xl font-bold text-white" id="gradeTitle">Pilih Kelas</h3>
+                            <button onclick="backToGradeSelection()" 
+                                    class="btn-3d glass-effect px-4 py-2 rounded-lg text-cyan-300 hover:text-white">
+                                <span data-id="backToGrade">← Kembali</span>
+                            </button>
+                        </div>
+                        <div id="gradeButtons" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                            <!-- Grade buttons will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Class Content -->
+                <div id="classContent" class="hidden">
+                    <div class="glass-effect rounded-2xl p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="ai-font text-2xl font-bold text-white" id="classTitle">Materi Kelas</h3>
+                            <button onclick="backToGradeButtons()" 
+                                    class="btn-3d glass-effect px-4 py-2 rounded-lg text-cyan-300 hover:text-white">
+                                <span data-id="backToClass">← Kembali</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Semester Info Display -->
+                        <div id="semesterInfo" class="glass-effect rounded-xl p-4 mb-6 bg-gradient-to-r from-cyan-500/20 to-blue-600/20">
+                            <div class="text-center">
+                                <h4 class="ai-font text-lg font-bold text-white mb-2">📚 Informasi Pembelajaran</h4>
+                                <p class="text-cyan-200">
+                                    <span id="currentSemesterDisplay">Semester belum dipilih</span> • 
+                                    <span id="currentYearDisplay">Tahun Ajaran belum dipilih</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="glass-effect rounded-xl p-6 card-3d">
+                                <div class="text-center mb-4">
+                                    <div class="text-4xl mb-2">📖</div>
+                                    <h4 class="ai-font font-bold text-white" data-id="moduleLearn">Modul Ajar</h4>
+                                </div>
+                                
+                                <!-- Meeting Selection -->
+                                <div id="meetingSelection" class="mb-4">
+                                    <h5 class="ai-font text-sm font-bold text-cyan-300 mb-3 text-center">
+                                        📅 Pilih Pertemuan (P1-P32)
+                                    </h5>
+                                    <div id="meetingButtons" class="grid grid-cols-4 gap-2 mb-4">
+                                        <!-- Meeting buttons will be generated by JavaScript -->
+                                    </div>
+                                </div>
+                                
+                                <!-- Selected Meeting Content -->
+                                <div id="selectedMeetingContent" class="hidden mb-4">
+                                    <div class="bg-gradient-to-r from-blue-500/20 to-cyan-600/20 rounded-lg p-3 mb-3">
+                                        <h5 class="font-bold text-cyan-300 mb-2 text-sm" id="selectedMeetingTitle">Pertemuan 1</h5>
+                                        <div class="space-y-2">
+                                            <div>
+                                                <span class="font-bold text-cyan-200 text-xs">📖 Materi:</span>
+                                                <p class="text-white text-xs" id="meetingTopic">Topik pembelajaran</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-bold text-purple-300 text-xs">🎯 Tujuan:</span>
+                                                <p class="text-white text-xs" id="meetingObjective">Tujuan pembelajaran</p>
+                                            </div>
+                                            <div>
+                                                <span class="font-bold text-green-300 text-xs">⏱️ Durasi:</span>
+                                                <span class="text-white text-xs">35 x 2 Menit</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button onclick="showModuleContentPage()" class="w-full btn-3d bg-gradient-to-r from-blue-500 to-cyan-600 py-2 rounded-lg text-white font-semibold hover:neon-glow">
+                                    <span data-id="viewModule">Lihat Modul Lengkap</span>
+                                </button>
+                                <button onclick="downloadModuleFile()" class="w-full btn-3d glass-effect py-2 rounded-lg text-cyan-300 hover:text-white mt-2" title="Download modul dalam format PDF">
+                                    <span data-id="downloadModule">📥 Unduh PDF</span>
+                                </button>
+                            </div>
+                            
+                            <div class="glass-effect rounded-xl p-6 card-3d">
+                                <div class="text-center mb-4">
+                                    <div class="text-4xl mb-2">📋</div>
+                                    <h4 class="ai-font font-bold text-white" data-id="worksheet">LKPD</h4>
+                                </div>
+                                <button onclick="showLKPDPage()" class="w-full btn-3d bg-gradient-to-r from-purple-500 to-cyan-600 py-2 rounded-lg text-white font-semibold hover:neon-glow" title="Lihat Lembar Kerja Peserta Didik">
+                                    <span data-id="viewWorksheet">Lihat LKPD</span>
+                                </button>
+                                <button onclick="downloadLKPDFile()" class="w-full btn-3d glass-effect py-2 rounded-lg text-cyan-300 hover:text-white mt-2" title="Download LKPD dalam format DOCX">
+                                    <span data-id="downloadWorksheet">📥 Unduh DOCX</span>
+                                </button>
+                            </div>
+                            
+                            <div class="glass-effect rounded-xl p-6 card-3d">
+                                <div class="text-center mb-4">
+                                    <div class="text-4xl mb-2">🎯</div>
+                                    <h4 class="ai-font font-bold text-white" data-id="assessment">Asesmen & Kuis</h4>
+                                </div>
+                                <button onclick="showQuizPage()" class="w-full btn-3d bg-gradient-to-r from-red-500 to-cyan-600 py-2 rounded-lg text-white font-semibold hover:neon-glow" title="Mulai kuis interaktif dengan timer">
+                                    <span data-id="startQuiz">Mulai Kuis</span>
+                                </button>
+                                <button onclick="viewScores()" class="w-full btn-3d glass-effect py-2 rounded-lg text-cyan-300 hover:text-white mt-2" title="Lihat riwayat skor dan peringkat">
+                                    <span data-id="viewScores">📊 Lihat Skor</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Leaderboard -->
+                        <div class="mt-8 glass-effect rounded-xl p-6">
+                            <h4 class="ai-font text-xl font-bold text-white mb-4 text-center" data-id="leaderboard">
+                                🏆 Papan Peringkat
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between bg-gradient-to-r from-yellow-500/20 to-orange-500/20 p-3 rounded-lg">
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-2xl">🥇</span>
+                                        <span class="text-white font-semibold">Ahmad Rizki</span>
+                                    </div>
+                                    <span class="text-yellow-400 font-bold">95 poin</span>
+                                </div>
+                                <div class="flex items-center justify-between bg-gradient-to-r from-gray-400/20 to-gray-600/20 p-3 rounded-lg">
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-2xl">🥈</span>
+                                        <span class="text-white font-semibold">Siti Nurhaliza</span>
+                                    </div>
+                                    <span class="text-gray-300 font-bold">88 poin</span>
+                                </div>
+                                <div class="flex items-center justify-between bg-gradient-to-r from-orange-600/20 to-red-600/20 p-3 rounded-lg">
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-2xl">🥉</span>
+                                        <span class="text-white font-semibold">Budi Santoso</span>
+                                    </div>
+                                    <span class="text-orange-300 font-bold">82 poin</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Files Section -->
+            <div id="filesSection" class="section hidden">
+                <div class="glass-effect rounded-2xl p-8">
+                    <h2 class="ai-font text-3xl font-bold text-white mb-6 text-center" data-id="filesTitle">
+                        Manajemen File
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="glass-effect rounded-xl p-6">
+                            <h3 class="ai-font text-xl font-bold text-white mb-4" data-id="uploadFile">📤 Unggah File</h3>
+                            <input type="file" id="fileUpload" multiple 
+                                   class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-cyan-600 file:text-white">
+                            <button onclick="uploadFile()" 
+                                    class="w-full mt-4 btn-3d bg-gradient-to-r from-green-500 to-cyan-600 py-3 rounded-lg text-white font-bold hover:neon-glow">
+                                <span data-id="uploadBtn">📤 Unggah</span>
+                            </button>
+                        </div>
+                        <div class="glass-effect rounded-xl p-6">
+                            <h3 class="ai-font text-xl font-bold text-white mb-4" data-id="myFiles">📁 File Saya</h3>
+                            <div id="fileList" class="space-y-2 max-h-40 overflow-y-auto">
+                                <div class="flex items-center justify-between p-2 bg-white/10 rounded-lg">
+                                    <span class="text-white">📄 Modul_Matematika_Kelas_5.pdf</span>
+                                    <button class="text-cyan-400 hover:text-white">📥</button>
+                                </div>
+                                <div class="flex items-center justify-between p-2 bg-white/10 rounded-lg">
+                                    <span class="text-white">📊 LKPD_IPA_Kelas_6.docx</span>
+                                    <button class="text-cyan-400 hover:text-white">📥</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Voice/Video Recording Section -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div class="glass-effect rounded-xl p-6">
+                            <h3 class="ai-font text-xl font-bold text-white mb-4">🎤 Rekam Suara</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-center">
+                                    <button id="audioRecordBtn" onclick="toggleAudioRecording()" 
+                                            class="btn-3d bg-gradient-to-r from-red-500 to-pink-600 px-8 py-4 rounded-full text-white font-bold hover:neon-glow">
+                                        <i class="fas fa-microphone mr-2"></i>
+                                        <span id="audioRecordText">Mulai Rekam</span>
+                                    </button>
+                                </div>
+                                <div id="audioTimer" class="text-center text-cyan-300 hidden">
+                                    <span class="ai-font text-2xl">00:00</span>
+                                </div>
+                                <audio id="audioPlayback" controls class="w-full hidden"></audio>
+                                <button id="saveAudioBtn" onclick="saveAudioRecording()" 
+                                        class="w-full btn-3d bg-gradient-to-r from-green-500 to-cyan-600 py-2 rounded-lg text-white font-bold hover:neon-glow hidden">
+                                    💾 Simpan Rekaman
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-effect rounded-xl p-6">
+                            <h3 class="ai-font text-xl font-bold text-white mb-4">📹 Rekam Video</h3>
+                            <div class="space-y-4">
+                                <div class="bg-black rounded-lg overflow-hidden">
+                                    <video id="videoPreview" width="100%" height="200" class="bg-gray-800"></video>
+                                </div>
+                                <div class="flex justify-center gap-4">
+                                    <button id="videoRecordBtn" onclick="toggleVideoRecording()" 
+                                            class="btn-3d bg-gradient-to-r from-red-500 to-pink-600 px-6 py-3 rounded-lg text-white font-bold hover:neon-glow">
+                                        <i class="fas fa-video mr-2"></i>
+                                        <span id="videoRecordText">Mulai Rekam</span>
+                                    </button>
+                                </div>
+                                <div id="videoTimer" class="text-center text-cyan-300 hidden">
+                                    <span class="ai-font text-2xl">00:00</span>
+                                </div>
+                                <button id="saveVideoBtn" onclick="saveVideoRecording()" 
+                                        class="w-full btn-3d bg-gradient-to-r from-green-500 to-cyan-600 py-2 rounded-lg text-white font-bold hover:neon-glow hidden">
+                                    💾 Simpan Video
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Section -->
+            <div id="chatSection" class="section hidden">
+                <div class="glass-effect rounded-2xl p-8">
+                    <h2 class="ai-font text-3xl font-bold text-white mb-6 text-center" data-id="chatTitle">
+                        💬 Chat Komunitas
+                    </h2>
+                    
+                    <!-- User Search -->
+                    <div class="mb-6">
+                        <div class="flex gap-4">
+                            <input type="text" id="userSearch" placeholder="Cari nama pengguna atau nomor HP..." 
+                                   class="flex-1 p-3 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                            <button onclick="searchUsers()" 
+                                    class="btn-3d bg-gradient-to-r from-green-500 to-cyan-600 px-6 py-3 rounded-lg text-white font-bold hover:neon-glow">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-1">
+                            <div class="glass-effect rounded-xl p-4 mb-4">
+                                <h3 class="ai-font font-bold text-white mb-4" data-id="chatRooms">Ruang Chat</h3>
+                                <div class="space-y-2">
+                                    <button onclick="selectChatRoom('general')" 
+                                            class="w-full text-left p-3 rounded-lg bg-cyan-600 text-white">
+                                        <span data-id="generalChat">🌐 Umum</span>
+                                    </button>
+                                    <button onclick="selectChatRoom('teachers')" 
+                                            class="w-full text-left p-3 rounded-lg bg-white/10 text-cyan-300 hover:bg-cyan-600 hover:text-white">
+                                        <span data-id="teachersChat">👨‍🏫 Guru</span>
+                                    </button>
+                                    <button onclick="selectChatRoom('students')" 
+                                            class="w-full text-left p-3 rounded-lg bg-white/10 text-cyan-300 hover:bg-cyan-600 hover:text-white">
+                                        <span data-id="studentsChat">👨‍🎓 Siswa</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Online Users -->
+                            <div class="glass-effect rounded-xl p-4">
+                                <h3 class="ai-font font-bold text-white mb-4">👥 Pengguna</h3>
+                                <div id="usersList" class="space-y-2 max-h-64 overflow-y-auto">
+                                    <div class="flex items-center justify-between p-2 bg-white/10 rounded-lg">
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                            <span class="text-white text-sm">Ahmad Rizki</span>
+                                        </div>
+                                        <button onclick="toggleFollow('ahmad')" class="text-cyan-400 hover:text-white text-xs">
+                                            <i class="fas fa-user-plus"></i>
+                                        </button>
+                                    </div>
+                                    <div class="flex items-center justify-between p-2 bg-white/10 rounded-lg">
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-3 h-3 bg-gray-500 rounded-full"></div>
+                                            <span class="text-white text-sm">Siti Nurhaliza</span>
+                                        </div>
+                                        <button onclick="toggleFollow('siti')" class="text-cyan-400 hover:text-white text-xs">
+                                            <i class="fas fa-user-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2">
+                            <div class="glass-effect rounded-xl p-4 h-96 flex flex-col">
+                                <div id="chatMessages" class="flex-1 overflow-y-auto space-y-3 mb-4">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-8 h-8 bg-cyan-600 rounded-full flex items-center justify-center text-white text-sm">A</div>
+                                        <div class="flex-1">
+                                            <div class="bg-white/10 rounded-lg p-3">
+                                                <p class="text-white">Selamat datang di K3A! 🎉</p>
+                                            </div>
+                                            <p class="text-xs text-cyan-300 mt-1">Ahmad - 10:30 <span class="text-green-400">●</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <input type="text" id="chatInput" placeholder="Ketik pesan..." 
+                                           class="flex-1 p-3 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                                    <button onclick="sendMessage()" 
+                                            class="btn-3d bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3 rounded-lg text-white font-bold hover:neon-glow">
+                                        📤
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Chatbot Section -->
+            <div id="chatbotSection" class="section hidden">
+                <div class="glass-effect rounded-2xl p-8">
+                    <div class="text-center mb-8">
+                        <div id="chatbotAvatar" class="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center text-6xl chatbot-avatar">
+                            👩‍🏫
+                        </div>
+                        <h2 id="chatbotName" class="ai-font text-3xl font-bold text-white mb-2">Mbak Kika</h2>
+                        <p id="chatbotDesc" class="text-cyan-200">Kecerdasan Interaktif Kawan Anak</p>
+                        <div class="flex justify-center items-center gap-2 mt-2">
+                            <span class="text-sm text-cyan-300">Powered by</span>
+                            <div class="bg-gradient-to-r from-purple-600 to-pink-600 rounded px-3 py-1 shadow-lg">
+                                <span class="text-white font-bold text-sm">✨ Canva AI ✨</span>
+                            </div>
+                        </div>
+                        <div class="text-center mt-2">
+                            <span class="text-xs text-cyan-400 italic">Advanced AI Technology for Interactive Learning</span>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-effect rounded-xl p-6 h-96 flex flex-col">
+                        <div id="chatbotMessages" class="flex-1 overflow-y-auto space-y-4 mb-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-10 h-10 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center text-white text-lg">
+                                    👩‍🏫
+                                </div>
+                                <div class="flex-1">
+                                    <div class="bg-gradient-to-r from-pink-500/20 to-purple-600/20 rounded-lg p-4">
+                                        <p class="text-white">Halo! Saya Mbak Kika, asisten AI yang siap membantu kamu belajar koding dan AI dengan cara yang seru! Ada yang ingin kamu tanyakan? 😊</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Questions -->
+                        <div class="mb-4">
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="askQuickQuestion('Apa itu coding?')" 
+                                        class="btn-3d glass-effect px-3 py-1 rounded-full text-sm text-cyan-300 hover:text-white">
+                                    Apa itu coding?
+                                </button>
+                                <button onclick="askQuickQuestion('Bagaimana cara belajar AI?')" 
+                                        class="btn-3d glass-effect px-3 py-1 rounded-full text-sm text-cyan-300 hover:text-white">
+                                    Bagaimana cara belajar AI?
+                                </button>
+                                <button onclick="askQuickQuestion('Ceritakan tentang robot')" 
+                                        class="btn-3d glass-effect px-3 py-1 rounded-full text-sm text-cyan-300 hover:text-white">
+                                    Ceritakan tentang robot
+                                </button>
+                                <button onclick="askQuickQuestion('Canva AI')" 
+                                        class="btn-3d glass-effect px-3 py-1 rounded-full text-sm text-cyan-300 hover:text-white">
+                                    Tentang Canva AI
+                                </button>
+                                <button onclick="askQuickQuestion('Siapa yang buat')" 
+                                        class="btn-3d glass-effect px-3 py-1 rounded-full text-sm text-cyan-300 hover:text-white">
+                                    Siapa pembuat K3A?
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-2">
+                            <input type="text" id="chatbotInput" placeholder="Tanya Mbak Kika..." 
+                                   class="flex-1 p-3 rounded-lg bg-white/10 border border-cyan-300 text-white placeholder-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                                   onkeypress="if(event.key==='Enter') sendChatbotMessage()">
+                            <button onclick="sendChatbotMessage()" 
+                                    class="btn-3d bg-gradient-to-r from-pink-500 to-purple-600 px-6 py-3 rounded-lg text-white font-bold hover:neon-glow">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profileSection" class="section hidden">
+                <div class="glass-effect rounded-2xl p-8">
+                    <h2 class="ai-font text-3xl font-bold text-white mb-6 text-center" data-id="profileTitle">
+                        👤 Profil Pengguna
+                    </h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="text-center">
+                            <div class="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center text-4xl text-white neon-glow">
+                                👤
+                            </div>
+                            <input type="file" id="profilePicture" accept="image/*" class="hidden">
+                            <button onclick="document.getElementById('profilePicture').click()" 
+                                    class="btn-3d glass-effect px-4 py-2 rounded-lg text-cyan-300 hover:text-white">
+                                <span data-id="changePhoto">📷 Ubah Foto</span>
+                            </button>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-cyan-300 mb-2" data-id="nameLabel">Nama:</label>
+                                <input type="text" id="profileName" value="Ahmad Rizki" 
+                                       class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                            </div>
+                            <div>
+                                <label class="block text-cyan-300 mb-2" data-id="userIdLabel">ID Pengguna:</label>
+                                <input type="text" id="profileUserId" value="K3A001" readonly
+                                       class="w-full p-3 rounded-lg bg-white/5 border border-cyan-300 text-cyan-300">
+                            </div>
+                            <div>
+                                <label class="block text-cyan-300 mb-2" data-id="schoolLabel">Sekolah:</label>
+                                <input type="text" id="profileSchool" value="SDN 01 Jakarta" 
+                                       class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                            </div>
+                            <div>
+                                <label class="block text-cyan-300 mb-2" data-id="phoneLabel">Nomor HP:</label>
+                                <input type="tel" id="profilePhone" value="081234567890" 
+                                       class="w-full p-3 rounded-lg bg-white/10 border border-cyan-300 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                            </div>
+                            <button onclick="saveProfile()" 
+                                    class="w-full btn-3d bg-gradient-to-r from-green-500 to-cyan-600 py-3 rounded-lg text-white font-bold hover:neon-glow">
+                                <span data-id="saveProfile">💾 Simpan Profil</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LKPD Page -->
+        <div id="lkpdPage" class="hidden min-h-screen p-6">
+            <div class="glass-effect rounded-2xl p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 id="lkpdTitle" class="ai-font text-2xl font-bold text-white">📋 LKPD K3A</h3>
+                    <button onclick="hideLKPDPage()" 
+                            class="btn-3d glass-effect px-4 py-2 rounded-lg text-cyan-300 hover:text-white">
+                        ← Kembali
+                    </button>
+                </div>
+                
+                <div class="space-y-6 max-h-96 overflow-y-auto">
+                    <!-- LKPD Header -->
+                    <div class="glass-effect rounded-xl p-6">
+                        <h4 class="ai-font text-xl font-bold text-cyan-400 mb-4">📋 LEMBAR KERJA PESERTA DIDIK (LKPD)</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-white">
+                            <div><strong>Mata Pelajaran:</strong> Koding & Kecerdasan Artifisial</div>
+                            <div><strong>Jenjang:</strong> <span id="lkpdGrade">SD</span></div>
+                            <div><strong>Semester:</strong> <span id="lkpdSemester">1</span></div>
+                            <div><strong>Alokasi Waktu:</strong> 35 x 2 Menit</div>
+                        </div>
+                    </div>
+
+                    <!-- Tujuan Pembelajaran -->
+                    <div class="glass-effect rounded-xl p-6">
+                        <h4 class="ai-font text-xl font-bold text-cyan-400 mb-4">🎯 TUJUAN PEMBELAJARAN</h4>
+                        <div class="text-white space-y-2">
+                            <p>• Siswa dapat memahami konsep dasar koding dan algoritma</p>
+                            <p>• Siswa dapat menerapkan pemikiran komputasional dalam kehidupan sehari-hari</p>
+                            <p>• Siswa dapat mengenal teknologi Kecerdasan Artifisial (AI)</p>
+                            <p>• Siswa dapat bekerja sama dalam menyelesaikan proyek teknologi</p>
+                        </div>
+                    </div>
+
+                    <!-- Aktivitas 1 -->
+                    <div class="glass-effect rounded-xl p-6">
+                        <h4 class="ai-font text-xl font-bold text-cyan-400 mb-4">🔍 AKTIVITAS 1: EKSPLORASI</h4>
+                        <div class="text-white space-y-4">
+                            <p><strong>Petunjuk:</strong> Amati gambar-gambar teknologi di sekitar kita dan jawab pertanyaan berikut!</p>
+                            <div class="bg-gradient-to-r from-blue-500/20 to-cyan-600/20 rounded-lg p-4">
+                                <p><strong>Pertanyaan:</strong></p>
+                                <ol class="list-decimal list-inside space-y-2 mt-2">
+                                    <li>Sebutkan 5 perangkat teknologi yang kamu gunakan sehari-hari!</li>
+                                    <li>Bagaimana teknologi membantu kegiatan belajarmu?</li>
+                                    <li>Apa yang kamu ketahui tentang robot?</li>
+                                </ol>
+                            </div>
+                            <div class="border-2 border-dashed border-cyan-300 rounded-lg p-4">
+                                <p class="text-cyan-300 text-sm">💡 <strong>Jawaban Siswa:</strong></p>
+                                <div class="mt-2 space-y-2">
+                                    <div class="h-4 bg-white/10 rounded"></div>
+                                    <div class="h-4 bg-white/10 rounded"></div>
+                                    <div class="h-4 bg-white/10 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aktivitas 2 -->
+                    <div class="glass-effect rounded-xl p-6">
+                        <h4 class="ai-font text-xl font-bold text-cyan-400 mb-4">🧩 AKTIVITAS 2: ALGORITMA SEDERHANA</h4>
+                        <div class="text-white space-y-4">
+                            <p><strong>Petunjuk:</strong> Buatlah algoritma (langkah-langkah) untuk aktivitas berikut!</p>
+                            <div class="bg-gradient-to-r from-green-500/20 to-teal-600/20 rounded-lg p-4">
+                                <p><strong>Tugas:</strong> Tuliskan langkah-langkah menyikat gigi dengan benar!</p>
+                                <div class="mt-4 space-y-2">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="bg-cyan-600 text-white px-2 py-1 rounded text-sm">1</span>
+                                        <div class="flex-1 h-4 bg-white/10 rounded"></div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="bg-cyan-600 text-white px-2 py-1 rounded text-sm">2</span>
+                                        <div class="flex-1 h-4 bg-white/10 rounded"></div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="bg-cyan-600 text-white px-2 py-1 rounded text-sm">3</span>
+                                        <div class="flex-1 h-4 bg-white/10 rounded"></div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="bg-cyan-600 text-white px-2 py-1 rounded text-sm">4</span>
+                                        <div class="flex-1 h-4 bg-white/10 rounded"></div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="bg-cyan-600 text-white px-2 py-1 rounded text-sm">5</span>
+                                        <div class="flex-1 h-4 bg-white/10 rounded"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aktivitas 3 -->
+                    <div class="glass-effect rounded-xl p-6">
+                        <h4 class="ai-font text-xl font-bold text-cyan-400 mb-4">🎨 AKTIVITAS 3: KREATIVITAS</h4>
+                        <div class="text-white space-y-4">
+                            <p><strong>Petunjuk:</strong> Gambar dan jelaskan robot impianmu!</p>
+                            <div class="bg-gradient-to-r from-purple-500/20 to-pink-600/20 rounded-lg p-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <p class="text-cyan-300 mb-2"><strong>Gambar Robot:</strong></p>
+                                        <div class="h-32 border-2 border-dashed border-cyan-300 rounded-lg flex items-center justify-center">
+                                            <span class="text-cyan-300 text-sm">Gambar di sini</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="text-cyan-300 mb-2"><strong>Fungsi Robot:</strong></p>
+                                        <div class="space-y-2">
+                                            <div class="h-3 bg-white/10 rounded"></div>
+                                            <div class="h-3 bg-white/10 rounded"></div>
+                                            <div class="h-3 bg-white/10 rounded"></div>
+                                            <div class="h-3 bg-white/10 rounded"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Refleksi -->
+                    <div class="glass-effect rounded-xl p-6">
+                        <h4 class="ai-font text-xl font-bold text-cyan-400 mb-4">🤔 REFLEKSI</h4>
+                        <div class="text-white space-y-4">
+                            <p><strong>Renungkan pembelajaran hari ini:</strong></p>
+                            <div class="space-y-3">
+                                <div>
+                                    <p class="text-cyan-300 mb-2">1. Apa yang paling menarik dari pembelajaran hari ini?</p>
+                                    <div class="h-4 bg-white/10 rounded"></div>
+                                </div>
+                                <div>
+                                    <p class="text-cyan-300 mb-2">2. Apa yang masih sulit dipahami?</p>
+                                    <div class="h-4 bg-white/10 rounded"></div>
+                                </div>
+                                <div>
+                                    <p class="text-cyan-300 mb-2">3. Bagaimana perasaanmu setelah belajar tentang teknologi?</p>
+                                    <div class="h-4 bg-white/10 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quizPage" class="hidden min-h-screen p-6">
+            <div class="glass-effect rounded-2xl p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 id="quizTitle" class="ai-font text-2xl font-bold text-white">🎯 Kuis K3A</h3>
+                    <button onclick="hideQuizPage()" 
+                            class="btn-3d glass-effect px-4 py-2 rounded-lg text-cyan-300 hover:text-white">
+                        ← Kembali
+                    </button>
+                </div>
+                
+                <!-- Quiz Content -->
+                <div id="currentQuestion" class="mb-6">
+                    <!-- Questions will be loaded here -->
+                </div>
+                
+                <!-- Quiz Navigation -->
+                <div id="quizNavigation" class="flex justify-between items-center">
+                    <div class="text-cyan-300">
+                        <i class="fas fa-lightbulb mr-2"></i>
+                        <span class="text-sm">Pilih jawaban yang paling tepat</span>
+                    </div>
+                    <button id="nextQuestionBtn" onclick="nextQuestion()" disabled
+                            class="btn-3d bg-gradient-to-r from-green-500 to-cyan-600 px-6 py-3 rounded-lg text-white font-bold hover:neon-glow opacity-50">
+                        Selanjutnya →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module Content Page -->
+        <div id="moduleContentPage" class="hidden min-h-screen p-6">
+            <div class="glass-effect rounded-2xl p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="ai-font text-2xl font-bold text-white">📚 Modul Pembelajaran K3A</h3>
+                    <button onclick="hideModuleContentPage()" 
+                            class="btn-3d glass-effect px-4 py-2 rounded-lg text-cyan-300 hover:text-white">
+                        ← Kembali
+                    </button>
+                </div>
+                
+                <div class="space-y-8 max-h-96 overflow-y-auto">
+                    <!-- A. IDENTITAS MODUL -->
+                    <div class="glass-effect rounded-xl p-6">
+                        <h4 class="ai-font text-xl font-bold text-cyan-400 mb-4">A. IDENTITAS MODUL</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-white">
+                            <div><strong>1. Nama Penyusun:</strong> Tim K3A Platform</div>
+                            <div><strong>2. Satuan Pendidikan:</strong> SD Negeri</div>
+                            <div><strong>3. Tahun Ajaran:</strong> 2025/2026</div>
+                            <div><strong>4. Mata Pelajaran:</strong> Koding & Kecerdasan Artifisial</div>
+                            <div><strong>5. Jenjang/Kelas/Fase:</strong> <span id="moduleGrade">SD/Kelas 1/Fase A</span></div>
+                            <div><strong>6. Bab/Topik Spesifik:</strong> <span id="moduleTopic">Pengenalan Dasar Koding dan KA</span></div>
+                            <div><strong>7. Alokasi Waktu:</strong> 35 X 2 Menit</div>
+                        </div>
+                    </div>
+
+                    <!-- B. IDENTIFIKASI MURID -->
+                    <div class="glass-effect rounded-xl p-6">
+                        <h4 class="ai-font text-xl font-bold text-cyan-400 mb-4">B. IDENTIFIKASI MURID</h4>
+                        <div class="space-y-3 text-white">
+                            <div><strong>1. Pengetahuan Awal:</strong> Siswa memiliki pemahaman dasar tentang teknologi dan komputer</div>
+                            <div><strong>2. Minat:</strong> Tertarik pada teknologi, permainan digital, dan cara kerja komputer</div>
+                            <div><strong>3. Kebutuhan Belajar:</strong> Memerlukan pendekatan visual dan interaktif untuk memahami konsep abstrak</div>
+                        </div>
+                    </div>
+
+                    <!-- C. MATERI PELAJARAN -->
+                    <div class="glass-effect rounded-xl p-6">
+                        <h4 class="ai-font text-xl font-bold text-cyan-400 mb-4">C. MATERI PELAJARAN</h4>
+                        <div class="space-y-3 text-white">
+                            <div><strong>1. Teks bacaan:</strong> "Dunia Digital dan Kecerdasan Artifisial"</div>
+                            <div><strong>2. Kaidah kebahasaan:</strong> Penggunaan istilah teknologi dalam bahasa Indonesia</div>
+                            <div><strong>3. Kosakata baru:</strong> Algoritma, Koding, KA, Robot, Program, Data</div>
+                            <div><strong>4. Konsep kebahasaan:</strong> Struktur kalimat perintah dalam pemrograman</div>
+                            <div><strong>5. Keterampilan menulis:</strong> Menulis langkah-langkah sederhana (algoritma)</div>
+                            <div><strong>6. Topik diskusi:</strong> "Bagaimana KA membantu kehidupan sehari-hari?"</div>
+                        </div>
+                    </div>
+
+                    <!-- D. DIMENSI PROFIL LULUSAN -->
+                    <div class="glass-effect rounded-xl p-6">
+                        <h4 class="ai-font text-xl font-bold text-cyan-400 mb-4">D. DIMENSI PROFIL LULUSAN</h4>
+                        <div class="space-y-4 text-white">
+                            <div>
+                                <strong>1. Gotong Royong</strong>
+                                <ul class="ml-4 mt-2 list-disc">
+                                    <li>Elemen yang dikembangkan: Kolaborasi dalam proyek koding sederhana</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <strong>2. Bernalar Kritis</strong>
+                                <ul class="ml-4 mt-2 list-disc">
+                                    <li>Elemen yang dikembangkan: Memecahkan masalah dengan logika berurutan</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <strong>3. Mandiri</strong>
+                                <ul class="ml-4 mt-2 list-disc">
+                                    <li>Elemen yang dikembangkan: Menyelesaikan tugas koding sederhana secara mandiri</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <strong>4. Kreatif</strong>
+                                <ul class="ml-4 mt-2 list-disc">
+                                    <li>Elemen yang dikembangkan: Menciptakan solusi inovatif dengan teknologi</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- E. DESAIN PEMBELAJARAN -->
+                    <div class="glass-effect rounded-xl p-6">
+                        <h4 class="ai-font text-xl font-bold text-cyan-400 mb-4">E. DESAIN PEMBELAJARAN</h4>
+                        <div class="space-y-3 text-white">
+                            <div><strong>1. Capaian Pembelajaran (Fase A):</strong> Siswa mam<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96ae84bc240c407a',t:'MTc1NDQ4MzE0My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
